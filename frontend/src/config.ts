@@ -1,14 +1,14 @@
 // Chain + contract configuration. Addresses come from `.env` (see .env.example), populated after
 // `npx hardhat deploy --network sepolia`.
 
-export const CHAIN_ID = Number(import.meta.env.VITE_CHAIN_ID ?? 11155111);
+export const CHAIN_ID = Number(process.env.NEXT_PUBLIC_CHAIN_ID ?? 11155111);
 export const CHAIN_ID_HEX = "0x" + CHAIN_ID.toString(16);
 
 // Deployed on Ethereum Sepolia (wired in code — no .env required; env still overrides if set).
 export const ADDRESSES = {
-  registry: (import.meta.env.VITE_ATTESTATION_REGISTRY ?? "0x296C4131fc1Cea11BEa41624415d23b3D3A8Dd66") as string,
-  token: (import.meta.env.VITE_TOKEN ?? "0xb4DC9e8459c476478014e7b3BddC1017bCB5Ebd8") as string,
-  vault: (import.meta.env.VITE_PAYROLL_VAULT ?? "0xA8c84dBD9D33e2b0d31Aae1232bf661FF653CB2A") as string,
+  registry: (process.env.NEXT_PUBLIC_ATTESTATION_REGISTRY ?? "0xDbD0221953F92C0471c4d64D4CFc0DDE229d89eD") as string,
+  token: (process.env.NEXT_PUBLIC_TOKEN ?? "0x7A50a43A3DAEbB52370d6F54D7731E67b12E230f") as string,
+  vault: (process.env.NEXT_PUBLIC_PAYROLL_VAULT ?? "0x922065cbd8aF0c70d0d7dEEad4486B2F48b86367") as string,
 };
 
 export function addressesConfigured(): boolean {
