@@ -61,8 +61,8 @@ Three contracts (`contracts/`):
 | **`CompliantConfidentialToken`** (cUSD) | ERC-7984 confidential stablecoin (`@openzeppelin/confidential-contracts`). `canTransact` = *attested AND not frozen*. Owner faucet `mint`, owner `setFrozen` (a deliberate compliance control — see Security). |
 | **`PayrollVault`** | Treasury + payment engine. `setPolicy`, `payBatch`, threshold-gated disclosure, encrypted per-period aggregates, recipient/officer/auditor ACL grants. |
 
-Frontend (`frontend/`): React + Vite + `@zama-fhe/relayer-sdk` (`/web`). Tabs: Treasury & Admin · Pay Run ·
-My Payments · Compliance Officer · Auditor.
+Frontend (`frontend/`): React 19 + Next.js 16 (App Router) + `@zama-fhe/relayer-sdk` (`/web`). Tabs:
+Treasury & Admin · Pay Run · My Payments · Compliance Officer · Auditor.
 
 ### Stack (pinned)
 
@@ -76,7 +76,7 @@ ethers v6. FHEVM lives on **Sepolia** (chainId 11155111) — there is no FHEVM m
 
 ```bash
 # 1. Contracts
-cd zama1
+cd aegis
 npm install
 npx hardhat compile
 npx hardhat test            # 13 passing — proves the disclosure invariant on the mock
@@ -110,7 +110,7 @@ cUSDC/cUSDT do not exist on Sepolia, so Aegis deploys its own ERC-7984 cUSD with
 ```bash
 cd frontend
 npm install
-cp .env.example .env        # paste the deployed addresses
+cp .env.example .env.local  # optional — config.ts ships wired-in Sepolia defaults; env overrides them
 npm run dev
 ```
 
@@ -158,7 +158,7 @@ against the library source) found **no critical or high issues** and judged it s
 
 - **Hardhat, not Foundry** — Foundry can't run the FHEVM mock coprocessor; testing requires
   `@fhevm/hardhat-plugin`.
-- **Hand-rolled React + Vite, not Scaffold-ETH 2** — the relayer SDK needs the `/web` WASM entry.
+- **Hand-rolled React + Next.js, not Scaffold-ETH 2** — the relayer SDK needs the `/web` WASM entry.
 - **Sepolia, not mainnet** — Zama's FHE coprocessor/KMS/gateway only exist on Sepolia.
 
 ---
